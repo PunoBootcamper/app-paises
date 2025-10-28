@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, resource, signal } from '@angular/core';
 import { CountryListComponent } from '../../components/country-list/country-list.component';
 import { SearchInputComponent } from '../../components/search-input/search-input.component';
 import { CountryService } from '../../services/country.service';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-by-capital-page',
@@ -11,7 +12,17 @@ import { CountryService } from '../../services/country.service';
 export class ByCapitalPageComponent {
   countryService = inject(CountryService);
 
-  isLoading = signal(false);
+  query = signal('');
+
+  countryResource = resource({
+    params: () => ({ query: this.query() }),
+    loader: async ({ params }) => {
+      if (!params.query) return [];
+      return await firstValueFrom(this.countryService.searchByCapital(params.query));
+    },
+  });
+
+  /*isLoading = signal(false);
   isError = signal<string|null>(null);
   countries = signal<Country[]>([]);
 
@@ -34,5 +45,5 @@ export class ByCapitalPageComponent {
         }
       }
     );
-  }
+  }*/
 }
