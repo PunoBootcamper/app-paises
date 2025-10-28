@@ -3,12 +3,13 @@
     placeholder="Buscar por capital..."
 />
 
+<country-list
+  [countries]="countriesResource.value()"
+  [errorMessage]="countriesResource.error()"
+  [isLoading]="countriesResource.isLoading()"
+  [isEmpty]="countriesResource.value().length === 0"
+/>
 
-@if (countriesResource.error()) {
-    <h3>{{countriesResource.error()}}</h3>
-} @else {
-    <country-list [countries]="countriesResource.value()"/>
-}
 
 
 

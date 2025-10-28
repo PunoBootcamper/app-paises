@@ -1,10 +1,8 @@
-<country-search-input
-    (value)="onSearch($event)"
-    placeholder="Buscar por país.."
-/>
+<country-search-input (value)="onSearch($event)" placeholder="Buscar por país.." />
 
-@if (isError()) {
-    <h3>{{isError()}}</h3>
-} @else {
-    <country-list [countries]="countries()"/>
-}
+<country-list
+  [countries]="countries()"
+  [errorMessage]="isError()"
+  [isLoading]="isLoading()"
+  [isEmpty]="countries().length === 0"
+/>
