@@ -12,17 +12,9 @@ import { firstValueFrom } from 'rxjs';
 export class ByCapitalPageComponent {
   countryService = inject(CountryService);
 
-  query = signal('');
+  
 
-  countryResource = resource({
-    params: () => ({ query: this.query() }),
-    loader: async ({ params }) => {
-      if (!params.query) return [];
-      return await firstValueFrom(this.countryService.searchByCapital(params.query));
-    },
-  });
-
-  /*isLoading = signal(false);
+  isLoading = signal(false);
   isError = signal<string|null>(null);
   countries = signal<Country[]>([]);
 
@@ -45,5 +37,5 @@ export class ByCapitalPageComponent {
         }
       }
     );
-  }*/
+  }
 }

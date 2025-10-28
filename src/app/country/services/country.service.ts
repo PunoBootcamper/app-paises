@@ -19,6 +19,18 @@ export class CountryService {
       catchError((error)=>{
         console.log('Error Fetching ', error);
         return throwError(
+          () => new Error('No se pudo obtener capital con esa query')
+        )
+      })
+    )
+  }
+  searchByCountry(query: string): Observable<Country[]>{
+    query = query.toLowerCase();
+    return this.http.get<RESTCountry[]>(`${API_URL}/name/${query}`).pipe(
+      map(CountryMapper.mapRestCountriesToCountries),
+      catchError((error)=>{
+        console.log('Error Fetching ', error);
+        return throwError(
           () => new Error('No se pudo obtener país con esa query')
         )
       })
